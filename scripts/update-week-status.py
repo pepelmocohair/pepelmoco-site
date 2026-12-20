@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """index.html の「今週の空き状況」を予約システムの空き状況から書き換える。
 
-GitHub Actions（.github/workflows/week-status.yml）が1日数回実行する。
+GitHub Actions（.github/workflows/week-status.yml）が毎日18時ごろに1回実行する。
+夕方に更新するので、翌日から7日分を出す（翌日の昼に見ても過去の日が並ばない）。
 予約システム（https://yoyaku.pepelmoco-hair.com）の公開APIを読むだけで、予約データは変更しない。
 判定はカット（60分・ご来店経験あり）の空き枠数：4枠以上 ◎ / 1〜3枠 △ / 0枠 × / 定休日・休業日 休。
 API が失敗したときは何も書き換えずに終了コード1で止める（古い表示が残る。更新時刻で分かる）。
@@ -87,7 +88,7 @@ def main():
         print("WEEK STATUS markers not found", file=sys.stderr)
         return 1
     try:
-        days = fetch(now.date().isoformat())
+        days = fetch((now.date() + dt.timedelta(days=1)).isoformat())
     except Exception as e:  # noqa: BLE001
         print(f"availability fetch failed: {e}", file=sys.stderr)
         return 1

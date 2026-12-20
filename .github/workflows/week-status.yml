@@ -1,11 +1,9 @@
 # トップページ「今週の空き状況」を予約システムから自動更新する（scripts/update-week-status.py）。
-# 毎日 7:00 / 12:00 / 17:00（日本時間）ごろ。GitHubの混雑で数分〜数十分遅れることがある。
+# 毎日 18:00（日本時間）ごろに1回。GitHubの混雑で数分〜数十分遅れることがある。
 name: week-status
 on:
   schedule:
-    - cron: "0 22 * * *"  # 7:00 JST
-    - cron: "0 3 * * *"   # 12:00 JST
-    - cron: "0 8 * * *"   # 17:00 JST
+    - cron: "0 9 * * *"  # 18:00 JST
   workflow_dispatch: {}
 permissions:
   contents: write

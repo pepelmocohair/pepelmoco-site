@@ -1,0 +1,26 @@
+# トップページ「今週の空き状況」を予約システムから自動更新する（scripts/update-week-status.py）。
+# 毎日 18:00（日本時間）ごろに1回。GitHubの混雑で数分〜数十分遅れることがある。
+name: week-status
+on:
+  schedule:
+    - cron: "0 9 * * *"  # 18:00 JST
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: week-status
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update index.html
+        run: python3 scripts/update-week-status.py index.html
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "今週の空き状況を自動更新"
+          git push

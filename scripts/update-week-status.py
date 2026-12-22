@@ -8,7 +8,8 @@ GitHub Actions（.github/workflows/week-status.yml）が毎日18時ごろに1回
   × … カット（60分・ご来店経験あり）が1件も入れない
   △ … 営業時間の半分以上が埋まっている（30分メニューの空き枠×30分 を空き時間とみなす）
   ◎ … それ以外 ／ 休 … 定休日・休業日
-API が失敗したときは何も書き換えずに終了コード1で止める（古い表示が残る。更新時刻で分かる）。
+API が失敗したときは何も書き換えずに終了コード1で止める（古い表示が残る）。
+更新時刻は表示しない（OWNER 12/22）。◎△×が変わった日だけコミットされる。
 """
 import datetime as dt
 import json
@@ -70,7 +71,6 @@ def render(days, slots, now):
             f'<span style="display: block; font-size: 12px;">{wd}</span>'
             f'<span style="display: block; font-size: 20px; line-height: 1.8;">{symbol}</span></li>'
         )
-    stamp = f"{now.month}/{now.day} {now.hour}:{now.minute:02d}"
     return "\n".join([
         START,
         # PCでは INFORMATION 見出しの右列（grid-column: 2）、スマホ（display: block）では無視される。
@@ -80,7 +80,7 @@ def render(days, slots, now):
         '      <ul style="list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 420px;">',
         *cells,
         "      </ul>",
-        f'      <p style="font-size: 12px;"><span style="white-space: nowrap;">◎ 空きあり</span>　<span style="white-space: nowrap;">△ 混み合っています</span>　<span style="white-space: nowrap;">× 満席</span>　<span style="white-space: nowrap;">休 お休み</span><br>（目安・{stamp}更新）<br>'
+        f'      <p style="font-size: 12px;"><span style="white-space: nowrap;">◎ 空きあり</span>　<span style="white-space: nowrap;">△ 混み合っています</span>　<span style="white-space: nowrap;">× 満席</span>　<span style="white-space: nowrap;">休 お休み</span><br>'
         '正確な空き時間は<a href="reservation.html">ご予約のページ</a>からご確認ください。</p>',
         "      </div>",
         "    </article>",

@@ -70,5 +70,5 @@ Tumblr版 `/home/ysk/pepelmoco-tumblr/` とは別管理です。
 トップの「今週の空き状況」は `.github/workflows/week-status.yml` が毎日18時（日本時間）ごろに1回、翌日から7日分を
 `scripts/update-week-status.py` を実行し、予約システム（https://yoyaku.pepelmoco-hair.com）の空き状況として
 `index.html` の `WEEK STATUS START`〜`END` を書き換えてコミットします。手で編集しないでください。
-判定はカット60分の空き枠数（4枠以上 ◎・1〜3枠 △・0枠 ×・休業日 休）。止めたいときは GitHub の Actions 画面で week-status を Disable。
+判定はカット60分が1件も入らなければ ×、営業時間の半分以上が埋まっていれば △、それ以外 ◎、休業日は 休。止めたいときは GitHub の Actions 画面で week-status を Disable。
 すぐ更新したいときは Actions → week-status → Run workflow。

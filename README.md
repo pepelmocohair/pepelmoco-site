@@ -8,6 +8,8 @@
 - `index.html`: トップ、INFORMATION、BLOG（Tumblr）とLINE予約の案内
 - `menu.html`: メニュー・料金
 - `access.html`: 店舗情報
+- `gomi-project/index.html`: Gomi project のトップページ
+- `gomi-project/one-op-plus/index.html`: 予約システム one-op-plus の説明ページ
 - `assets/style.css`: 全ページ共通のCSS
 - `.nojekyll`: GitHub PagesのJekyll処理を無効化
 

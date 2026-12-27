@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>one-op-plus｜ひとり美容室のための無料LINE・WEB予約システム</title>
+  <meta name="description" content="one-op-plus（ワン・オーピー・プラス）は、福井県敦賀市のひとり美容室が作った、無料・オープンソースのLINE・WEB予約システムです。個人経営の美容室、バーバー、フリーランス美容師向け。AIに指示して自分の店用に作り変えられます。">
+  <link rel="canonical" href="https://pepelmoco-hair.com/gomi-project/one-op-plus/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="one-op-plus｜ひとり美容室のための無料LINE・WEB予約システム">
+  <meta property="og:description" content="ひとり美容室が作った、無料・オープンソースの予約システム。AIに指示して自分の店用に作り変えられます。">
+  <meta property="og:url" content="https://pepelmoco-hair.com/gomi-project/one-op-plus/">
+  <meta property="og:image" content="https://pepelmoco-hair.com/gomi-project/one-op-plus/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <!-- このページだけの見た目。style.css はブラウザにキャッシュされるため触らない。 -->
+  <style>
+    .navigation a:last-child { padding: 0; border: 0; }
+    .oop .content, .oop .site-header, .oop .site-footer { max-width: 1080px; }
+        .oop .section { max-width: none; }
+    .oop .section + .section { margin-top: 96px; }
+    .oop .page-title { margin-bottom: 20px; font-size: clamp(38px, 7vw, 64px); font-weight: 500; letter-spacing: -.045em; line-height: 1.1; }
+    .oop h2 { margin: 0 0 28px; font-size: 24px; font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+    .oop h3 { margin: 0 0 10px; font-size: 17px; font-weight: 600; line-height: 1.6; }
+    .oop p, .oop li { max-width: 40em; }
+    .oop .lead { max-width: 30em; margin-bottom: 26px; font-size: 18px; line-height: 1.8; }
+    .oop .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+    .oop .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); font-size: 14px; text-decoration: none; }
+    .oop .button.main { background: var(--ink); color: var(--paper); }
+    .oop figure { margin: 0; }
+    .oop figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+    .oop figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .oop .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; align-items: start; }
+    .oop .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .oop .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+    .oop ul, .oop ol { margin: 0; padding-left: 1.3em; }
+    .oop li { margin-bottom: 8px; }
+    .oop .maker { padding: 28px 32px; background: var(--accent); }
+    @media (max-width: 700px) {
+      .oop .section + .section { margin-top: 68px; }
+      .oop .points, .oop .lists { grid-template-columns: minmax(0, 1fr); }
+      .oop .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+      .oop .lead { font-size: 16px; }
+      .oop .maker { padding: 22px; }
+    }
+  </style>
+</head>
+<body class="inner-page oop">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <p class="site-title"><a href="../index.html">Gomi project</a></p>
+    <nav class="navigation" aria-label="メインナビゲーション">
+      <a href="index.html" aria-current="page">one-op-plus</a>
+      <a href="https://gomi-project.github.io/gomi-project-003-ai/">AI</a>
+    </nav>
+  </header>
+
+  <main id="main" class="content" tabindex="-1">
+    <section class="section" aria-labelledby="top-title">
+      <h1 class="page-title" id="top-title">one-op-plus</h1>
+      <p class="lead">ひとりで回している美容室が作った、無料のLINE・WEB予約システムです。AIに指示して、自分の店用に作り変えられます。</p>
+      <p style="margin-bottom: 26px;">実際自分も使いながらソースコードを改良しているので、時間が経つにつれて色んな機能が追加されていきます。</p>
+      <div class="buttons">
+        <a class="button main" href="https://salon-booking-oss.github.io/salon-booking-engine/">デモを触ってみる ↗</a>
+        <a class="button" href="https://github.com/salon-booking-oss/salon-booking-engine">ソースコード（GitHub） ↗</a>
+      </div>
+      <figure>
+        <img src="images/admin-week.webp" width="1600" height="1075" alt="one-op-plusの店舗画面。1週間分の予約がカレンダーに並んでいる">
+        <figcaption>お店用の画面。写っているのは架空の店「テストヘア」と架空のお客様です。</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="why-title">
+      <h2 id="why-title">なぜ作ったか</h2>
+      <p>カレンダーに定休日が表示されない、土曜日と日曜日が赤くない、なんで勝手にメールを送るんだ、LINE予約なんか通知を送りすぎて、すぐ月の上限に達する。</p>
+      <p>なんでオープンソースの予約システムってないんだ？しかも美容師やバーバー、フリーランスや、ネイルやアイラッシュにも応用できるのに？？</p>
+      <p>自分は別に他の予約システムがだめってわけじゃないです。ただ自分は自分の使いたいように、しかも無料で使えるやつが欲しかったけど、なかったので作ったというだけであります。公開まで4ヶ月かかりました。</p>
+    </section>
+
+    <section class="section" aria-labelledby="point-title">
+      <h2 id="point-title">どんな予約システムか</h2>
+      <div class="points">
+        <div>
+          <h3>AIに指示して、自分の店用に作り変えられる</h3>
+          <p>クーポン機能や、口コミ機能、前日通知、個人のカレンダー代わりになる個人予定機能など、自分がお店を営業してて必要なものは大体最初から入れておきました。この機能いらないと思った人は、AIに言えば削除してくれます。</p>
+        </div>
+        <div>
+          <h3>（ほぼ）完全に無料</h3>
+          <p>サーバー代金も、サブスク代もなく、広告も表示されず、機能も制限されずに使えます。自分は月の予約60〜70ぐらいで、予約システム自体は無料枠で使えてます。「ほぼ」の中身は<a href="#cost-title">費用の目安</a>に書きました。</p>
+        </div>
+        <div>
+          <h3>LINEでもWEBでも予約できる</h3>
+          <p>お客様がWEBページかLINEの中から、メニューを選んで空いている時間に予約できます。同じ時間を同時に押されても、入るのは1件だけです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="shots-title">
+      <h2 id="shots-title">実際の画面</h2>
+      <div class="shots">
+        <figure><img src="images/booking-menu.webp" width="640" height="1385" loading="lazy" alt="予約画面のメニュー選択。カットやカラーの料金と時間が並ぶ"><figcaption>お客様：メニューを選ぶ</figcaption></figure>
+        <figure><img src="images/booking-week.webp" width="640" height="1385" loading="lazy" alt="予約画面の週間表。空いている時間に◎が付き、定休日が表示されている"><figcaption>お客様：◎の時間を選ぶ。定休日も出ます</figcaption></figure>
+        <figure><img src="images/admin-detail.webp" width="640" height="1385" loading="lazy" alt="店舗画面で予約の詳細を開いたところ。日時やメニューの変更、施術記録のボタンがある"><figcaption>お店：スマホで予約を見る、変える</figcaption></figure>
+        <figure><img src="images/ai-line.webp" width="640" height="1240" loading="lazy" alt="LINEのトークでAIが予約内容を確認し、予約が確定したところ"><figcaption>AI受付：LINEのトークで予約（使いたい人だけ）</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="feature-title">
+      <h2 id="feature-title">できること</h2>
+      <div class="lists">
+        <div>
+          <h3>お客様の予約</h3>
+          <ul>
+            <li><strong>LINE予約とWEB予約の2経路に対応</strong></li>
+            <li>定休日、「第1・第3日曜は休み」、臨時休業、当日予約の締切</li>
+            <li>セット・クーポン割に対応</li>
+            <li>確認メール（キャンセル用リンク付き）と前日リマインドが送れる</li>
+            <li>お客様はLINEのマイページから、自分の予約の確認・キャンセルができる</li>
+            <li><strong>LINEで予約のお客様には、個別にメッセージが送信可能</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h3>お店の画面</h3>
+          <ul>
+            <li>日・週・月のカレンダー。電話や店頭の予約、休憩などの個人予定もここで登録</li>
+            <li>予約・変更・キャンセルが入ると、お店のGmailに通知</li>
+            <li>メニュー、料金、営業時間、臨時休業を「設定」で変えられる</li>
+            <li>いたずら予約の防止、予約の「承認制」が選択できます</li>
+          </ul>
+        </div>
+        <div>
+          <h3>使うかどうか選べる機能</h3>
+          <ul>
+            <li>予約の入口ページ：「LINE予約」「WEB予約」のボタンと営業時間・住所だけの控えめなページ</li>
+            <li>カルテ：お客様ごとの予約履歴と施術メモ</li>
+            <li>AI受付：「来週土曜の午後、カットできますか？」に答えて予約まで受ける。<strong>正直、人が予約したほうが早いです</strong></li>
+            <li>物販（導入予定）：シャンプーなどの店販品をLINEから注文してもらい、お店で渡す</li>
+            <li>レジ機能（検討中）：Squareを使ったお会計</li>
+          </ul>
+        </div>
+        <div>
+          <h3>向いているお店</h3>
+          <ul>
+            <li>個人経営の美容室、バーバー、フリーランスの美容師さん</li>
+            <li>スタッフを雇っていない、ひとりで回しているお店</li>
+            <li>プログラミングはできないけど、ChatGPTやClaudeは使ったことがある</li>
+          </ul>
+          <p style="margin-top: 14px;"><strong>（注）スタッフが何人もいて指名予約が必要なお店には向いていません。</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cost-title">
+      <h2 id="cost-title">費用の目安</h2>
+      <p style="margin-bottom: 8px; font-size: clamp(40px, 7vw, 64px); font-weight: 500; line-height: 1.2;">（ほぼ）無料</p>
+      <p style="margin-bottom: 8px;"><strong>何故なら、オープンソースで自前のサーバーを持たず、既存のクラウドサービスを組み合わせているからです。</strong></p>
+      <p><strong>AI受付を導入した場合のみ、月10〜100円ぐらいかかります。</strong></p>
+    </section>
+
+    <section class="section" aria-labelledby="install-title">
+      <h2 id="install-title">導入のしかた</h2>
+      <a class="button main" href="https://note.com/gomi_project/n/ncf72fd448271">導入のしかたはNoteで（無料） ↗</a>
+    </section>
+
+    <section class="section maker" aria-labelledby="maker-title">
+      <h2 id="maker-title">作った人</h2>
+      <p>福井県敦賀市の美容室 pepel moco を、ひとりで回しています。one-op-plusは、自分の店で使うために作ったものを、どの店でも使えるように作り直したものです。</p>
+      <a class="text-link" href="../../index.html">pepel moco のホームページ</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="../index.html">Gomi project</a>　/　<a href="../../index.html">pepel moco</a></p>
+  </footer>
+</body>
+</html>
